@@ -65,14 +65,34 @@ def get_ml_metrics():
     return jsonify(ml_metrics)
 
 
+VEHICLE_PRICING = {
+    'Auto':          {'base': 25, 'per_km': 12},
+    'Bike':          {'base': 15, 'per_km': 7},
+    'eBike':         {'base': 20, 'per_km': 8},
+    'Go Mini':       {'base': 35, 'per_km': 14},
+    'Go Sedan':      {'base': 45, 'per_km': 16},
+    'Premier Sedan': {'base': 60, 'per_km': 20},
+    'Uber XL':       {'base': 80, 'per_km': 22},
+}
+
+
+def get_vehicle_fare(distance, vehicle_type):
+    """Calculate fare for a specific vehicle type"""
+    p = VEHICLE_PRICING.get(vehicle_type, {'base': 30, 'per_km': 13})
+    return round(p['base'] + p['per_km'] * distance, 2)
+
+
 @app.route('/api/predict', methods=['POST'])
 def predict():
     data = request.get_json()
     ride_distance = float(data.get('ride_distance', 0))
+    vehicle_type = data.get('vehicle_type', None)
 
-    # Linear Regression: predict realistic fare
-    predicted_value = lr_model.predict([[ride_distance]])[0]
-    predicted_value = max(15, round(predicted_value, 2))
+    if vehicle_type and vehicle_type in VEHICLE_PRICING:
+        predicted_value = get_vehicle_fare(ride_distance, vehicle_type)
+    else:
+        predicted_value = lr_model.predict([[ride_distance]])[0]
+        predicted_value = max(15, round(predicted_value, 2))
 
     # Random Forest: predict risk category
     risk_encoded = rf_model.predict([[ride_distance, predicted_value]])[0]
@@ -86,6 +106,7 @@ def predict():
         'predicted_fare': round(predicted_value, 2),
         'risk_category': risk_label,
         'confidence': confidence,
+        'vehicle_type': vehicle_type or 'Average',
         'model_info': {
             'fare_model': 'Linear Regression',
             'risk_model': 'Random Forest Classifier',
@@ -93,6 +114,26 @@ def predict():
             'accuracy': ml_metrics['risk_classifier']['accuracy']
         }
     })
+
+
+@app.route('/api/compare', methods=['POST'])
+def compare_fares():
+    data = request.get_json()
+    ride_distance = float(data.get('ride_distance', 0))
+    results = []
+    for vtype, pricing in VEHICLE_PRICING.items():
+        fare = get_vehicle_fare(ride_distance, vtype)
+        risk_encoded = rf_model.predict([[ride_distance, fare]])[0]
+        risk_label = label_encoder.inverse_transform([risk_encoded])[0]
+        results.append({
+            'vehicle_type': vtype,
+            'fare': fare,
+            'risk': risk_label,
+            'base': pricing['base'],
+            'per_km': pricing['per_km']
+        })
+    results.sort(key=lambda x: x['fare'])
+    return jsonify({'distance': ride_distance, 'comparisons': results})
 
 
 @app.route('/api/all-data')

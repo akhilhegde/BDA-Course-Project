@@ -1,0 +1,327 @@
+{
+  "stats": {
+    "total_bookings": 150000,
+    "completed_bookings": 93000,
+    "cancelled_by_customer": 10500,
+    "cancelled_by_driver": 27000,
+    "incomplete_rides": 9000,
+    "total_revenue": 47260574.0,
+    "avg_distance": 26.0,
+    "total_distance": 2418046.0,
+    "avg_customer_rating": 4.4,
+    "avg_driver_rating": 4.23,
+    "lost_bookings": 57000
+  },
+  "monthly_bookings": {
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "values": [
+      8189,
+      7130,
+      7954,
+      7632,
+      7905,
+      7757,
+      7926,
+      7780,
+      7542,
+      7905,
+      7659,
+      7621
+    ]
+  },
+  "quarterly_bookings": {
+    "labels": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "values": [
+      23273,
+      23294,
+      23248,
+      23185
+    ]
+  },
+  "vehicle_revenue": {
+    "labels": [
+      "Auto",
+      "Go Mini",
+      "Go Sedan",
+      "Bike",
+      "Premier Sedan",
+      "eBike",
+      "Uber XL"
+    ],
+    "values": [
+      11727615.0,
+      9411418.0,
+      8538560.0,
+      7144913.0,
+      5733655.0,
+      3298157.0,
+      1406256.0
+    ]
+  },
+  "monthly_revenue": {
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "values": [
+      4104741.0,
+      3653416.0,
+      4174900.0,
+      3885255.0,
+      3935207.0,
+      3964298.0,
+      3961939.0,
+      3867753.0,
+      3820536.0,
+      4008403.0,
+      3938458.0,
+      3945668.0
+    ]
+  },
+  "top_pickups": {
+    "labels": [
+      "Khandsa",
+      "Barakhamba Road",
+      "Saket",
+      "Badarpur",
+      "Pragati Maidan",
+      "Madipur",
+      "AIIMS",
+      "Mehrauli",
+      "Dwarka Sector 21",
+      "Pataudi Chowk"
+    ],
+    "values": [
+      949,
+      946,
+      931,
+      921,
+      920,
+      919,
+      918,
+      915,
+      914,
+      907
+    ]
+  },
+  "top_drops": {
+    "labels": [
+      "Ashram",
+      "Basai Dhankot",
+      "Lok Kalyan Marg",
+      "Narsinghpur",
+      "Cyber Hub",
+      "Kalkaji",
+      "Kashmere Gate ISBT",
+      "Udyog Vihar",
+      "Lajpat Nagar",
+      "Madipur"
+    ],
+    "values": [
+      936,
+      917,
+      916,
+      913,
+      912,
+      912,
+      909,
+      906,
+      904,
+      902
+    ]
+  },
+  "payment_distribution": {
+    "labels": [
+      "UPI",
+      "Cash",
+      "Uber Wallet",
+      "Credit Card",
+      "Debit Card"
+    ],
+    "values": [
+      41834,
+      23114,
+      11206,
+      9320,
+      7526
+    ]
+  },
+  "status_distribution": {
+    "labels": [
+      "Completed",
+      "Cancelled by Driver",
+      "Cancelled by Customer",
+      "No Driver Found",
+      "Incomplete"
+    ],
+    "values": [
+      93000,
+      27000,
+      10500,
+      10500,
+      9000
+    ]
+  },
+  "customer_cancel_reasons": {
+    "labels": [
+      "Wrong Address",
+      "Change of plans",
+      "Driver is not moving towards pickup location",
+      "Driver asked to cancel",
+      "AC is not working"
+    ],
+    "values": [
+      2362,
+      2353,
+      2335,
+      2295,
+      1155
+    ]
+  },
+  "driver_cancel_reasons": {
+    "labels": [
+      "Customer related issue",
+      "The customer was coughing/sick",
+      "Personal & Car related issues",
+      "More than permitted people in there"
+    ],
+    "values": [
+      6837,
+      6751,
+      6726,
+      6686
+    ]
+  },
+  "risk_distribution": {
+    "labels": [
+      "Medium",
+      "Low",
+      "High"
+    ],
+    "values": [
+      80525,
+      36997,
+      32478
+    ]
+  },
+  "distance_histogram": {
+    "labels": [
+      "2-4",
+      "4-7",
+      "7-9",
+      "9-12",
+      "12-14",
+      "14-16",
+      "16-19",
+      "19-21",
+      "21-24",
+      "24-26",
+      "26-28",
+      "28-31",
+      "31-33",
+      "33-36",
+      "36-38",
+      "38-40",
+      "40-43",
+      "43-45",
+      "45-48",
+      "48-50"
+    ],
+    "values": [
+      4592,
+      4669,
+      4690,
+      4505,
+      4589,
+      4799,
+      4637,
+      4631,
+      4655,
+      4696,
+      4651,
+      4708,
+      4704,
+      4607,
+      4710,
+      4662,
+      4665,
+      4680,
+      4527,
+      4623
+    ]
+  },
+  "value_histogram": {
+    "labels": [
+      "\u20b950-261",
+      "\u20b9261-473",
+      "\u20b9473-684",
+      "\u20b9684-895",
+      "\u20b9895-1107",
+      "\u20b91107-1318",
+      "\u20b91318-1529",
+      "\u20b91529-1741",
+      "\u20b91741-1952",
+      "\u20b91952-2164",
+      "\u20b92164-2375",
+      "\u20b92375-2586",
+      "\u20b92586-2798",
+      "\u20b92798-3009",
+      "\u20b93009-3220",
+      "\u20b93220-3432",
+      "\u20b93432-3643",
+      "\u20b93643-3854",
+      "\u20b93854-4066",
+      "\u20b94066-4277"
+    ],
+    "values": [
+      26792,
+      27178,
+      15559,
+      11263,
+      6206,
+      2404,
+      1598,
+      791,
+      267,
+      233,
+      237,
+      157,
+      57,
+      62,
+      58,
+      42,
+      40,
+      32,
+      16,
+      8
+    ]
+  }
+}

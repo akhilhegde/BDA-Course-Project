@@ -1,0 +1,19 @@
+{
+  "linear_regression": {
+    "mse": 17291.94,
+    "rmse": 131.5,
+    "r2": 0.5745,
+    "coefficient": 13.3207,
+    "intercept": 35.4376
+  },
+  "risk_classifier": {
+    "accuracy": 1.0,
+    "cv_mean": 1.0,
+    "cv_std": 0.0,
+    "classes": [
+      "High",
+      "Low",
+      "Medium"
+    ]
+  }
+}
